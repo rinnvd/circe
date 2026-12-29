@@ -171,7 +171,7 @@ void ksu_avc_spoof_late_init(void)
         ksu_avc_spoof_enable();
 }
 
-void ksu_avc_spoof_init(void)
+void __init ksu_avc_spoof_init(void)
 {
     if (ksu_register_feature_handler(&avc_spoof_handler))
         pr_err("Failed to register avc_spoof feature handler\n");
