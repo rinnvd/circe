@@ -3,15 +3,13 @@ name: Rustfmt check
 on:
   push:
     branches:
-      - 'main'
-      - 'dev'
+      - 'next'
     paths:
       - '.github/workflows/rustfmt.yml'
       - 'userspace/**'
   pull_request:
     branches:
-      - 'main'
-      - 'dev'
+      - 'next'
     paths:
       - '.github/workflows/rustfmt.yml'
       - 'userspace/**'
@@ -29,5 +27,12 @@ jobs:
         with:
           components: rustfmt
 
-      - name: Run rustfmt
-        run: cargo fmt --all --check
+      - uses: LoliGothick/rustfmt-check@master
+        with:
+          token: ${{ github.token }}
+          working-directory: userspace/ksud
+
+      - uses: LoliGothick/rustfmt-check@master
+        with:
+          token: ${{ github.token }}
+          working-directory: userspace/ksuinit
