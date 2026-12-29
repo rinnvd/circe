@@ -58,6 +58,7 @@ kernelsu-objs += feature/adb_root.o
 
 kernelsu-objs += feature/selinux_hide.o
 kernelsu-objs += feature/shell_su_adb_only.o
+kernelsu-objs += feature/avc_spoof.o
 
 ifdef KBUILD_EXTMOD
 ifeq ($(CONFIG_KSU_DISABLE_MANAGER),y)
@@ -169,10 +170,15 @@ ifdef KSU_GIT_VERSION_VALID
 $(eval KSU_VERSION=$(shell expr 30000 + $(KSU_GIT_VERSION)))
 $(info -- KernelSU version: $(KSU_VERSION))
 ccflags-y += -DKSU_VERSION=$(KSU_VERSION)
+# Version tag shown in the manager UI (e.g. v1.2.3 or a commit hash)
+KSU_VERSION_TAG ?= $(shell cd $(GIT_ROOT) && $(GIT) describe --tags --always 2>/dev/null || echo unknown)
+$(info -- KernelSU version tag: $(KSU_VERSION_TAG))
+ccflags-y += -DKSU_VERSION_TAG=\"$(KSU_VERSION_TAG)\"
 else
 # If there is no .git directory, use default version
 $(warning "KSU_GIT_VERSION not defined! It is better to make KernelSU a git repository!")
 ccflags-y += -DKSU_VERSION=16
+ccflags-y += -DKSU_VERSION_TAG=\"unknown\"
 endif
 
 KSU_NEW_DCACHE_FLUSH := $(shell grep -q __flush_dcache_area $(srctree)/arch/arm64/include/asm/cacheflush.h ; echo $$?)
@@ -184,6 +190,18 @@ KSU_PACKAGE_NAME ?= me.weishu.kernelsu
 else
 KSU_PACKAGE_NAME ?= me.weishu.kernelsu.pr
 endif
+# Device fork: the spoofed manager is signed with our own key. The package name
+# is randomized by manager/spoof, so the signature is what identifies the manager.
+ifdef KSU_MANAGER_PACKAGE
+ccflags-y += -DKSU_MANAGER_PACKAGE=\"$(KSU_MANAGER_PACKAGE)\"
+$(info -- KernelSU Manager package name (pinned): $(KSU_MANAGER_PACKAGE))
+endif
+KSU_EXPECTED_MANAGER_SIZE ?= 0x0503
+KSU_EXPECTED_MANAGER_HASH ?= e131b723a72e7cf52d1ec9b5768d616b3a61e9387b32db03ca003e101ea21d2b
+ccflags-y += -DEXPECTED_MANAGER_SIZE=$(KSU_EXPECTED_MANAGER_SIZE)
+ccflags-y += -DEXPECTED_MANAGER_HASH=\"$(KSU_EXPECTED_MANAGER_HASH)\"
+$(info -- KernelSU Manager signature size: $(KSU_EXPECTED_MANAGER_SIZE))
+$(info -- KernelSU Manager signature hash: $(KSU_EXPECTED_MANAGER_HASH))
 KSU_EXPECTED_SIZE ?= 0x033b
 KSU_EXPECTED_HASH ?= c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6
 

@@ -3,17 +3,17 @@ use clap::Parser;
 use std::path::PathBuf;
 
 use android_logger::Config;
-use log::{LevelFilter, error, info};
+use log::{LevelFilter, info};
 
 use crate::boot_patch::{BootPatchArgs, BootRestoreArgs};
 use crate::lkm_image::BootPatchV2Args;
 use crate::module::regenerate_preinit;
 use crate::{
     apk_sign, assets, debug, defs, init_event, ksu_uapi, ksucalls, module, module_config, sulog,
-    utils,
+    utils, risk,
 };
 
-/// KernelSU userspace cli
+/// KernelSU Next userspace cli
 #[derive(Parser, Debug)]
 #[command(author, version = defs::FULL_VERSION, about, long_about = None)]
 struct Args {
@@ -23,7 +23,7 @@ struct Args {
 
 #[derive(clap::Subcommand, Debug)]
 enum Commands {
-    /// Manage KernelSU modules
+    /// Manage KernelSU Next modules
     Module {
         #[command(subcommand)]
         command: Module,
@@ -44,29 +44,18 @@ enum Commands {
 
     /// Load kernelsu.ko and execute late-load stage scripts
     LateLoad {
-        /// Use adb root to execute late-load for jailbreaking by Magica
-        #[arg(long, default_missing_value = "5555", num_args = 0..=1)]
-        magica: Option<u16>,
-
         /// Pass allow_shell=1 when loading kernelsu.ko
         #[arg(long)]
         allow_shell: bool,
-
-        /// Restore adb properties after magica late-load
-        #[arg(long)]
-        post_magica: bool,
 
         /// Specify kernel KMI version instead of auto-detection
         #[arg(long)]
         kmi: Option<String>,
 
         /// manager package name
-        #[arg(long, default_value_t = String::from(defs::DEFAULT_PACKAGE_NAME))]
+        #[arg(long, default_value_t = String::from("com.rifsxd.ksunext"))]
         package_name: String,
     },
-
-    /// Emulate system reboot
-    SoftReboot,
 
     /// Load a kernel module with kallsyms access
     Insmod {
@@ -77,21 +66,18 @@ enum Commands {
         params: Vec<String>,
     },
 
-    /// Install KernelSU userspace component to system
+    /// Install KernelSU Next userspace component to system
     Install {
         #[arg(long, default_value = None)]
         libadbroot: Option<PathBuf>,
-
-        #[arg(long, default_value = None)]
-        data_path: Option<PathBuf>,
     },
 
-    /// Unload KernelSU kernel module (LKM Only)
+    /// Unload KernelSU Next kernel module (LKM Only)
     Unload,
 
-    /// Uninstall KernelSU modules and itself(LKM Only)
+    /// Uninstall KernelSU Next modules and itself(LKM Only)
     Uninstall {
-        #[arg(long, default_value_t = String::from(defs::DEFAULT_PACKAGE_NAME))]
+        #[arg(long, default_value_t = String::from("com.rifsxd.ksunext"))]
         package_name: String,
     },
 
@@ -113,7 +99,7 @@ enum Commands {
         command: Feature,
     },
 
-    /// Patch boot or init_boot images to apply KernelSU
+    /// Patch boot or init_boot images to apply KernelSU Next
     BootPatch(BootPatchArgs),
 
     /// Restore boot or init_boot images patched by KernelSU
@@ -153,6 +139,10 @@ enum Commands {
         #[command(subcommand)]
         command: Initrc,
     },
+
+    /// Emulate soft reboot (ksud; zygote)
+    #[command(name = "soft-reboot")]
+    SoftReboot,
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -185,7 +175,7 @@ enum Debug {
     /// Set the manager app, kernel CONFIG_KSU_DEBUG should be enabled.
     SetManager {
         /// manager package name
-        #[arg(default_value_t = String::from(defs::DEFAULT_PACKAGE_NAME))]
+        #[arg(default_value_t = String::from("com.rifsxd.ksunext"))]
         apk: String,
     },
 
@@ -227,9 +217,6 @@ enum Debug {
 
     /// Get kernel info
     Info,
-
-    /// Print default package name
-    Package,
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -289,7 +276,7 @@ enum Module {
     },
 
     /// Undo module uninstall mark <id>
-    UndoUninstall {
+    Restore {
         /// module id
         id: String,
     },
@@ -318,6 +305,9 @@ enum Module {
         id: String,
     },
 
+    /// check metemodule status
+    Metamodule,
+
     /// list all modules
     List,
 
@@ -335,6 +325,12 @@ enum Module {
         #[command(subcommand)]
         command: ModuleConfigCmd,
     },
+
+    /// manage module install-time risk detection
+    Risk {
+        #[command(subcommand)]
+        command: RiskCmd,
+    },
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -343,6 +339,18 @@ enum PreinitCmd {
     Status,
     /// re-enable preinit after it was disabled by repeated failed boots
     Reset,
+}
+
+#[derive(clap::Subcommand, Debug)]
+enum RiskCmd {
+    /// enable risk detection
+    Enable,
+
+    /// disable risk detection
+    Disable,
+
+    /// show risk detection status
+    Status,
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -389,6 +397,21 @@ enum ModuleConfigCmd {
 
 #[derive(clap::Subcommand, Debug)]
 enum Profile {
+    /// print the app profile of <package-name> as JSON
+    Get {
+        /// package name, or "$" for the default non-root profile
+        package: String,
+        /// address this uid instead of the one the package currently has
+        #[arg(long)]
+        uid: Option<i32>,
+    },
+
+    /// set an app profile from the JSON that `get` prints
+    Set {
+        /// file to read, or "-" for stdin
+        file: Option<String>,
+    },
+
     /// get root profile's selinux policy of <package-name>
     GetSepolicy {
         /// package name
@@ -507,7 +530,7 @@ pub fn run() -> Result<()> {
     android_logger::init_once(
         Config::default()
             .with_max_level(crate::debug_select!(LevelFilter::Trace, LevelFilter::Info))
-            .with_tag("KernelSU"),
+            .with_tag("KernelSU Next"),
     );
 
     ksucalls::setup_sigsys_handler();
@@ -534,19 +557,16 @@ pub fn run() -> Result<()> {
             Ok(())
         }
 
-        Commands::SoftReboot => crate::soft_reboot::soft_reboot(),
-
-        Commands::Insmod { module, params } => debug::insmod(&module, &params),
-
         Commands::Module { command } => {
             utils::switch_mnt_ns(1)?;
             match command {
                 Module::Install { zip } => module::install_module(&zip),
-                Module::UndoUninstall { id } => module::undo_uninstall_module(&id),
+                Module::Restore { id } => module::restore_module(&id),
                 Module::Uninstall { id } => module::uninstall_module(&id),
                 Module::Enable { id } => module::enable_module(&id),
                 Module::Disable { id } => module::disable_module(&id),
                 Module::Action { id } => module::run_action(&id),
+                Module::Metamodule => module::is_metamodule_installed(),
                 Module::List => module::list_modules(),
                 Module::Preinit { command } => match command {
                     PreinitCmd::Status => {
@@ -554,6 +574,11 @@ pub fn run() -> Result<()> {
                         Ok(())
                     }
                     PreinitCmd::Reset => crate::preinit::reset_bootcount(),
+                },
+                Module::Risk { command } => match command {
+                    RiskCmd::Enable => risk::set_risk_detection_enabled(true),
+                    RiskCmd::Disable => risk::set_risk_detection_enabled(false),
+                    RiskCmd::Status => risk::risk_detection_status(),
                 },
                 Module::Config { internal, command } => {
                     let module_id = match internal {
@@ -647,10 +672,7 @@ pub fn run() -> Result<()> {
                 }
             }
         }
-        Commands::Install {
-            libadbroot,
-            data_path,
-        } => utils::install(libadbroot, data_path),
+        Commands::Install { libadbroot } => utils::install(libadbroot),
         Commands::Unload => crate::unload::unload(),
         Commands::Uninstall { package_name } => utils::uninstall(&package_name),
         Commands::Sepolicy { command } => match command {
@@ -659,30 +681,13 @@ pub fn run() -> Result<()> {
             Sepolicy::Check { sepolicy } => crate::sepolicy::check_rule(&sepolicy),
         },
         Commands::LateLoad {
-            magica,
-            allow_shell,
-            post_magica,
-            kmi,
             package_name,
-        } => {
-            if let Some(port) = magica {
-                return crate::magica::run(port, &package_name, allow_shell).map_err(|e| {
-                    error!("Error running magica: {e}");
-                    e
-                });
-            }
-            let result = crate::late_load::run(&package_name, kmi, allow_shell);
-            if post_magica {
-                info!("Restoring adb properties (post-magica cleanup)...");
-                if let Err(e) = crate::magica::disable_adb_root() {
-                    error!("disable adb root failed: {e}");
-                }
-            }
-            result
-        }
+            kmi,
+            allow_shell,
+        } => crate::late_load::run(&package_name, kmi, allow_shell),
         Commands::Services => {
             if ksucalls::get_version() <= 0 {
-                info!("KernelSU not available, exiting services");
+                info!("KernelSU Next not available, exiting services");
                 std::process::exit(0);
             }
             init_event::on_services();
@@ -690,6 +695,8 @@ pub fn run() -> Result<()> {
         }
         Commands::Sulogd => sulog::run_sulogd(),
         Commands::Profile { command } => match command {
+            Profile::Get { package, uid } => crate::profile::get_profile(&package, uid),
+            Profile::Set { file } => crate::profile::set_profile(file.as_deref()),
             Profile::GetSepolicy { package } => crate::profile::get_sepolicy(&package),
             Profile::SetSepolicy { package, policy } => {
                 crate::profile::set_sepolicy(&package, policy)
@@ -761,10 +768,6 @@ pub fn run() -> Result<()> {
                 );
                 Ok(())
             }
-            Debug::Package => {
-                println!("{}", defs::DEFAULT_PACKAGE_NAME);
-                Ok(())
-            }
         },
 
         Commands::BootPatch(boot_patch) => crate::boot_patch::patch(boot_patch),
@@ -816,6 +819,9 @@ pub fn run() -> Result<()> {
             full_args.extend(args);
             crate::resetprop::resetprop_main(&full_args)
         }
+        Commands::SoftReboot => crate::soft_reboot::soft_reboot(),
+
+        Commands::Insmod { module, params } => debug::insmod(&module, &params),
 
         Commands::Kernel { command } => match command {
             Kernel::NukeExt4Sysfs { mnt } => ksucalls::nuke_ext4_sysfs(&mnt),

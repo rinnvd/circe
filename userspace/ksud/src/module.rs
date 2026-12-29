@@ -3,6 +3,10 @@ use crate::utils::*;
 use crate::{
     assets, defs, hot_install, ksucalls, metamodule,
     restorecon::{restore_syscon, setsyscon},
+    risk::{
+        contains_risk_in_module, is_risk_detection_enabled, print_risk_block, print_risk_pause_prompt,
+        print_risk_timeout_block, RiskSeverity,
+    },
     sepolicy,
 };
 
@@ -45,17 +49,17 @@ const INSTALL_MODULE_SCRIPT: &str = concatcp!(
 );
 
 /// Validate module_id format and security
-/// Module ID must match: ^[a-zA-Z][a-zA-Z0-9._-]+$
-/// - Must start with a letter (a-zA-Z)
+/// Module ID must match: ^[a-zA-Z0-9][a-zA-Z0-9._-]+$
+/// - Must start with a letter or number (a-zA-Z0-9)
 /// - Followed by one or more alphanumeric, dot, underscore, or hyphen characters
 /// - Minimum length: 2 characters
 pub fn validate_module_id(module_id: &str) -> Result<()> {
-    let re = Regex::new(r"^[a-zA-Z][a-zA-Z0-9._-]+$")?;
+    let re = Regex::new(r"^[a-zA-Z0-9][a-zA-Z0-9._-]+$")?;
     if re.is_match(module_id) {
         Ok(())
     } else {
         Err(anyhow!(
-            "Invalid module ID: '{module_id}'. Must match /^[a-zA-Z][a-zA-Z0-9._-]+$/"
+            "Invalid module ID: '{module_id}'. Must match /^[a-zA-Z0-9][a-zA-Z0-9._-]+$/"
         ))
     }
 }
@@ -682,6 +686,7 @@ pub fn init_module_dirs() {
 
 pub fn handle_updated_modules() -> Result<()> {
     let modules_root = Path::new(MODULE_DIR);
+    ensure_dir_exists(modules_root)?;
     foreach_module(ModuleType::Updated, |updated_module| {
         if !updated_module.is_dir() {
             return Ok(());
@@ -718,9 +723,6 @@ pub fn handle_updated_modules() -> Result<()> {
 fn install_module_to_system(zip: &str) -> Result<String> {
     ensure_boot_completed()?;
 
-    // print banner
-    println!(include_str!("banner"));
-
     assets::ensure_binaries(false).with_context(|| "Failed to extract assets")?;
 
     // first check if working dir is usable
@@ -733,6 +735,34 @@ fn install_module_to_system(zip: &str) -> Result<String> {
     let zip_path = PathBuf::from_str(zip)?;
     let zip_path = zip_path.canonicalize()?;
     zip_extract_file_to_memory(&zip_path, &entry_path, &mut buffer)?;
+
+    if is_risk_detection_enabled() && let Some(risk_match) = contains_risk_in_module(&zip_path) {
+        match risk_match.severity {
+            RiskSeverity::Low | RiskSeverity::Medium => {
+                print_risk_pause_prompt(risk_match.severity, &risk_match.reason);
+
+                let volume_down = Command::new(assets::BUSYBOX_PATH)
+                    .args([
+                        "ash",
+                        "-c",
+                        "timeout 5 /system/bin/getevent -ql 2>/dev/null | grep -q 'KEY_VOLUMEDOWN'",
+                    ])
+                    .status()
+                    .with_context(|| "Failed to wait for volume-down key")?;
+
+                if !volume_down.success() {
+                    print_risk_timeout_block();
+                    bail!("Module installation stopped");
+                }
+
+                println!("✅ Installation allowed after user confirmation.\n");
+            }
+            RiskSeverity::High | RiskSeverity::Extreme => {
+                print_risk_block(risk_match.severity, &risk_match.reason);
+                bail!("Module installation blocked");
+            }
+        }
+    }
 
     let mut module_prop = HashMap::new();
     PropertiesIter::new_with_encoding(Cursor::new(buffer), encoding_rs::UTF_8).read_into(
@@ -875,10 +905,6 @@ fn install_module_to_system(zip: &str) -> Result<String> {
 
 pub fn install_module(zip: &str) -> Result<()> {
     ksucalls::ensure_uapi_version_matched()?;
-    ensure!(
-        !is_safe_mode(),
-        "Module installation is disabled in safe mode"
-    );
 
     let module_id = install_module_to_system(zip).inspect_err(|e| println!("- Error: {e}"))?;
     if let Err(e) = regenerate_preinit() {
@@ -892,7 +918,7 @@ pub fn install_module(zip: &str) -> Result<()> {
     Ok(())
 }
 
-pub fn undo_uninstall_module(id: &str) -> Result<()> {
+pub fn restore_module(id: &str) -> Result<()> {
     validate_module_id(id)?;
 
     let module_path = Path::new(defs::MODULE_DIR).join(id);
@@ -1032,7 +1058,6 @@ pub fn read_module_prop(module_path: &Path) -> Result<HashMap<String, String>> {
     Ok(prop_map)
 }
 
-/// Resolve a module icon path to an absolute on-disk path
 fn resolve_module_icon_path(
     module_prop_map: &mut HashMap<String, String>,
     key: &str,
@@ -1183,6 +1208,16 @@ fn list_module(path: &str) -> Vec<HashMap<String, String>> {
     }
 
     modules
+}
+
+pub fn is_metamodule_installed() -> Result<()> {
+
+    if metamodule::has_metamodule() {
+        println!("Installed");
+        return Ok(());
+    } else {
+        Err(anyhow!("Unsupported"))
+    }
 }
 
 pub fn list_modules() -> Result<()> {

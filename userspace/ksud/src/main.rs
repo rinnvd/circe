@@ -35,8 +35,6 @@ mod late_load;
 mod lkm_image;
 mod lkm_image_btf;
 #[cfg(target_os = "android")]
-mod magica;
-#[cfg(target_os = "android")]
 mod metamodule;
 #[cfg(target_os = "android")]
 mod module;
@@ -46,6 +44,8 @@ mod module_config;
 mod preinit;
 #[cfg(target_os = "android")]
 mod profile;
+#[cfg(target_os = "android")]
+mod risk;
 #[cfg(target_os = "android")]
 mod resetprop;
 #[cfg(target_os = "android")]

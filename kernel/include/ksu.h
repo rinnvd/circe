@@ -6,6 +6,7 @@
 #include <linux/workqueue.h>
 
 #define KERNEL_SU_VERSION KSU_VERSION
+#define KERNEL_SU_VERSION_TAG KSU_VERSION_TAG
 
 extern struct cred *ksu_cred;
 extern bool ksu_late_loaded;

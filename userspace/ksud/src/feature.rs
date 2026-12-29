@@ -186,6 +186,16 @@ pub fn get_feature(id: &str) -> Result<()> {
 pub fn get_feature_config(id: &str) -> Result<()> {
     let feature_id = parse_feature_id(id)?;
 
+    if let Ok(state) = crate::ksucalls::get_feature(feature_id as u32)
+        && state.forced
+    {
+        bail!(
+            "Feature '{}' is forced to {} by boot config. Direct modification is not allowed.",
+            feature_id.name(),
+            state.value
+        );
+    }
+
     let features = load_binary_config()?;
     let id_u32 = feature_id as u32;
 
@@ -207,16 +217,6 @@ pub fn get_feature_config(id: &str) -> Result<()> {
 
 pub fn set_feature(id: &str, value: u64) -> Result<()> {
     let feature_id = parse_feature_id(id)?;
-
-    if let Ok(state) = crate::ksucalls::get_feature(feature_id as u32)
-        && state.forced
-    {
-        bail!(
-            "Feature '{}' is forced to {} by boot config. Direct modification is not allowed.",
-            feature_id.name(),
-            state.value
-        );
-    }
 
     // Check if this feature is managed by any module
     if let Ok(managed_features_map) = crate::module::get_managed_features() {
@@ -381,7 +381,7 @@ pub fn check_feature(id: &str) -> Result<()> {
     let state = crate::ksucalls::get_feature(feature_id as u32)
         .with_context(|| format!("Failed to get feature {id}"))?;
 
-    if state.supported {
+   if state.supported {
         println!("supported");
     } else {
         println!("unsupported");
