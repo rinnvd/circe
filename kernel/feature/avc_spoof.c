@@ -4,9 +4,9 @@
 #include <linux/string.h>
 #include <linux/version.h>
 
-#include <linux/lsm_hook_defs.h>
 #include <linux/security.h>
 
+#include "feature/avc_spoof.h"
 #include "policy/feature.h"
 #include "uapi/feature.h"
 #include "klog.h" // IWYU pragma: keep
