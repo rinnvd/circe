@@ -37,7 +37,6 @@
 
 - カーネルベースの `su` と root アクセス管理。
 - [metamodules](https://kernelsu.org/guide/metamodule.html) をベースにしたモジュールシステム: システムレス修正のための拡張可能基盤。
-- GKI 2.0 デバイス向けの組み込み SUSFS LKM ドライバ読み込み。
 - 不審なモジュールのインストールをブロックするリスク検出。
 - モジュールとアプリ プロファイルのバックアップと復元をサポート。
 - [アプリプロファイル](https://kernelsu.org/guide/app-profile.html): root 権限をケージに閉じ込めます。
@@ -99,6 +98,4 @@ KernelSU Next は **4.4 から 6.18** までの Android カーネルをサポー
 - [Genuine](https://github.com/brevent/genuine/) – APK v2 署名検証
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Rootkit 技術
 - [KernelSU](https://github.com/tiann/KernelSU) – KernelSU Next を可能にした元の基盤
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – KernelSU 向けカーネルレベルの root 隠蔽拡張
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – 読み込み可能なカーネルモジュールとして移植された SUSFS
 

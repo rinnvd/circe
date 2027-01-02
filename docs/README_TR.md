@@ -37,7 +37,6 @@
 
 - Çekirdek tabanlı `su` ve root erişim yönetimi.
 - [metamodules](https://kernelsu.org/guide/metamodule.html) tabanlı modül sistemi: sistem dışı değişiklikler için eklenebilir altyapı.
-- GKI 2.0 cihazlarda dahili SUSFS LKM sürücü yükleme desteği.
 - Şüpheli modüllerin kurulmasını engelleyen risk algılama.
 - Modüller ve uygulama profilleri için yedekleme ve geri yükleme desteği.
 - [Uygulama Profili](https://kernelsu.org/guide/app-profile.html): root gücünü bir kafese kapatır.
@@ -99,6 +98,4 @@ Projeyi desteklemek isterseniz:
 - [Genuine](https://github.com/brevent/genuine/) – APK v2 imza doğrulaması
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Rootkit teknikleri
 - [KernelSU](https://github.com/tiann/KernelSU) – KernelSU Next'in mümkün olmasını sağlayan orijinal temel
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – KernelSU için çekirdek seviyesinde root gizleme eklentisi
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – Yüklenebilir çekirdek modülü olarak taşınan SUSFS
 

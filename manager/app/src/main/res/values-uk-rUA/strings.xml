@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">Повідомте нам!</string>
   <string name="issue_report_github">Повідомити на GitHub</string>
   <string name="issue_report_telegram">Написати в Telegram</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">Підтвердити</string>
   <string name="home">Домівка</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">Оновлено</string>
   <string name="module_downloading">Завантаження модуля: %s</string>
   <string name="module_start_downloading">Початок завантаження: %s</string>
-  <string name="new_version_available">Доступна нова версія %1$s, натисніть для оновлення!</string>
   <string name="launch_app">Запустити</string>
   <string name="close">Закрити</string>
   <string name="force_stop_app">Примусово зупинити</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">Не вдалося зберегти шаблон</string>
   <string name="app_profile_template_import_empty">Буфер обміну порожній!</string>
   <string name="module_changelog_failed">Не вдалося отримати журнал змін: %s</string>
-  <string name="settings_check_update">Перевірити оновлення</string>
-  <string name="settings_check_update_summary">Автоматично перевіряти оновлення при відкритті додатка.</string>
   <string name="grant_root_failed">Не вдалося надати root-доступ! Натисніть для перезапуску менеджера.</string>
   <string name="action">Дія</string>
   <string name="webui">WebUI</string>
@@ -221,7 +218,6 @@
   <string name="set_selinux_summary">Встановити SELinux в дозвільний режим</string>
   <string name="main">Головна</string>
   <string name="spoofed">Підмінити</string>
-  <string name="select_build_type">Виберіть тип збірки</string>
   <string name="home_module_update_available">Оновити!</string>
   <string name="non_free_repo">Non-Free Репо</string>
   <string name="non_free_repo_summary">Включати модулі з non-free ліцензіями.</string>
@@ -229,7 +225,6 @@
   <string name="add_repository">Додати репозиторій</string>
   <string name="reset_to_default">Відновити налаштування за замовчанням</string>
   <string name="supported">Підтримка</string>
-  <string name="home_susfs_version">Версія SuSFS</string>
   <string name="settings_enable_su">Сумісність SU</string>
   <string name="settings_enable_su_summary">Дозволити будь-якому додатку отримувати root-права за допомогою команди su (це не вплине на вже запущені root-процеси)</string>
   <string name="settings_enable_kernel_umount">Розмонтувати на рівні ядра</string>
@@ -237,7 +232,7 @@
   <string name="settings_enable_avc_spoof">AVC Підміна</string>
   <string name="settings_enable_avc_spoof_summary">Виправити витік контексту selinux викликаний відхиленням avc в журналі аудиту.</string>
   <string name="manage_repositories">Керування репозиторіями</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">Поточна версія KernelSU Next %1$d надто низька для коректної роботи менеджера. Будь ласка, оновіться до версії %2$d або вище!</string>
   <string name="profile_umount_modules_summary">Увімкнення цієї опції дозволить KernelSU-Next відновлювати для цього додатка будь-які файли, змінені модулями.</string>
   <string name="settings_uninstall_temporary_message">Тимчасово видалити KernelSU-Next, відновити початковий стан після наступного перезавантаження.</string>
@@ -327,18 +322,6 @@
   <string name="enable_risk">Увімкнути виявлення ризиків</string>
   <string name="enable_risk_summary">Увімкнути перевірку модулів на потенційні ризики під час встановлення.</string>
   <string name="feature_status_forced_summary">Цю функцію примусово ввімкнено через конфігурацію завантаження</string>
-  <string name="susfs_load_action">Завантажити LKM SUSFS</string>
-  <string name="susfs_load_button">Завантажити</string>
-  <string name="susfs_load_in_progress">Завантажити LKM SUSFS</string>
-  <string name="susfs_load_summary">Завантажити модуль ядра безпеки SUSFS.</string>
-  <string name="susfs_load_summary_loading">Завантажити модуль ядра безпеки SUSFS.</string>
-  <string name="susfs_auto_load">Увімкнути автоматичне завантаження</string>
-  <string name="susfs_auto_load_summary">Автоматично завантажувати модуль SUSFS під час запуску.</string>
-  <string name="susfs_auto_load_enabled">Автозавантаження SUSFS увімкнено</string>
-  <string name="susfs_auto_load_disabled">Автозавантаження SUSFS увімкнено</string>
-  <string name="susfs_auto_load_failed">Не вдалося оновити автозавантаження SUSFS</string>
-  <string name="susfs_load_success">SUSFS LKM завантажено</string>
-  <string name="susfs_load_failed">Не вдалося завантажити SUSFS LKM</string>
   <string name="settings_shell_su_adb_only">Обмежувати консоль root для ADB</string>
   <string name="settings_shell_su_adb_only_summary">Додаткова перевірка при наявності кореневого каталогу: тільки процеси, що створюються adbd або кореневим процесом KernelSU, наприклад: модуль adb може використовувати його, запобігаючи додаткам, які отримують привілеї терміналу від зростання в корінь</string>
   <string name="repo_edit_title">Редагувати репозиторій</string>
@@ -367,11 +350,6 @@
   <string name="module_unknown">Невідомий Модуль</string>
   <string name="template_example_title">Приклад</string>
   <string name="template_example_description">Це приклад шаблону</string>
-  <string name="susfs_builtin_loaded">SUSFS вбудовано у ядро</string>
-  <string name="susfs_unload_button">Вивантажити</string>
-  <string name="susfs_unload_in_progress">Завантажити LKM SUSFS</string>
-  <string name="susfs_unload_success">SUSFS LKM завантажено</string>
-  <string name="susfs_unload_failed">Не вдалося завантажити SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">快向我们报告吧！</string>
   <string name="issue_report_github">在 GitHub 上报告</string>
   <string name="issue_report_telegram">在 Telegram 获得最新消息</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">确认</string>
   <string name="home">首页</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">已更新</string>
   <string name="module_downloading">正在下载模块：%s</string>
   <string name="module_start_downloading">开始下载：%s</string>
-  <string name="new_version_available">新版本 %1$s (%2$d) 已发布，点击即可升级！</string>
   <string name="launch_app">启动</string>
   <string name="close">关闭</string>
   <string name="force_stop_app">强行停止</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">模版保存失败</string>
   <string name="app_profile_template_import_empty">剪贴板为空！</string>
   <string name="module_changelog_failed">获取更新日志失败：%s</string>
-  <string name="settings_check_update">检查更新</string>
-  <string name="settings_check_update_summary">打开应用时自动检查更新。</string>
   <string name="grant_root_failed">授予 root 权限失败！点击重启管理器进程。</string>
   <string name="action">执行</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">设置 SELinux 为宽容模式。</string>
   <string name="main">主要的</string>
   <string name="spoofed">伪装的</string>
-  <string name="select_build_type">选择构建类型</string>
   <string name="home_module_update_available">有可用更新！</string>
   <string name="non_free_repo">非自由软件仓库</string>
   <string name="non_free_repo_summary">包含使用非自由许可协议的模块。</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">添加仓库</string>
   <string name="reset_to_default">重置为默认值</string>
   <string name="supported">支持</string>
-  <string name="home_susfs_version">SuSFS 版本</string>
   <string name="settings_enable_su">传统 SU 命令支持</string>
   <string name="settings_enable_su_summary">允许任何应用通过 su 命令获取 root 权限（已有的 root 进程不受影响）。</string>
   <string name="settings_enable_kernel_umount">内核处理卸载模块</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">AVC 日志伪装</string>
   <string name="settings_enable_avc_spoof_summary">修复日志中 avc denial 导致的 SELinux 上下文泄漏。</string>
   <string name="manage_repositories">管理仓库</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">当前 KernelSU-Next 版本 %1$d 过低，管理器无法正常工作。请升级到 %2$d 或更高版本！</string>
   <string name="profile_umount_modules_summary">启用该选项后将允许 KernelSU-Next 为本应用还原被模块修改过的文件。</string>
   <string name="settings_uninstall_temporary_message">临时卸载 KernelSU-Next，设备下次重启后将恢复原状。</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">开启风险检测</string>
   <string name="enable_risk_summary">为模块启用安装时风险检测。</string>
   <string name="feature_status_forced_summary">此功能由boot配置强制启用</string>
-  <string name="susfs_load_action">加载SUSFS LKM</string>
-  <string name="susfs_load_button">加载</string>
-  <string name="susfs_load_in_progress">正在加载SUSFS LKM</string>
-  <string name="susfs_load_summary">加载 \'SUSFS Guard\' 内核模块。</string>
-  <string name="susfs_load_summary_loading">正在加载 \'SUSFS Guard\' 模块。</string>
-  <string name="susfs_auto_load">启用自动加载</string>
-  <string name="susfs_auto_load_summary">在开机时自动加载SUSFS LKM。</string>
-  <string name="susfs_auto_load_enabled">已开启SUSFS自动加载</string>
-  <string name="susfs_auto_load_disabled">已关闭SUSFS自动加载</string>
-  <string name="susfs_auto_load_failed">无法更新SUSFS自动加载选项</string>
-  <string name="susfs_load_success">已加载SUSFS LKM</string>
-  <string name="susfs_load_failed">无法加载SUSFS LKM</string>
   <string name="settings_shell_su_adb_only">限制 Shell 仅可通过 ADB 获取 root</string>
   <string name="settings_shell_su_adb_only_summary">授权 Shell 后的额外检查：仅由 adbd 或 KernelSU Root 进程（例如：ADB 模块）启动的 shell 进程可获取 Root，防止应用提权到 shell 后进一步获取 Root</string>
   <string name="repo_edit_title">编辑仓库</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">Unknown Module</string>
   <string name="template_example_title">Example</string>
   <string name="template_example_description">This is an example template</string>
-  <string name="susfs_builtin_loaded">SUSFS is built into the kernel</string>
-  <string name="susfs_unload_button">Unload</string>
-  <string name="susfs_unload_in_progress">Unloading SUSFS LKM</string>
-  <string name="susfs_unload_success">SUSFS LKM unloaded</string>
-  <string name="susfs_unload_failed">Failed to unload SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

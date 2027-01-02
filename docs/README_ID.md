@@ -37,7 +37,6 @@
 
 - Manajemen akses root dan `su` berbasis kernel.
 - Sistem modul berbasis [metamodules](https://kernelsu.org/guide/metamodule.html): infrastruktur yang dapat dipasang untuk modifikasi tanpa sistem.
-- Pemuatan driver SUSFS LKM bawaan untuk perangkat GKI 2.0.
 - Deteksi risiko yang memblokir instalasi modul mencurigakan.
 - Dukungan pencadangan dan pemulihan modul serta profil aplikasi.
 - [Profil Aplikasi](https://kernelsu.org/guide/app-profile.html): membatasi kekuatan root dalam sangkar.
@@ -99,6 +98,4 @@ Jika Anda ingin mendukung proyek ini:
 - [Genuine](https://github.com/brevent/genuine/) – Validasi tanda tangan APK v2
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Teknik rootkit
 - [KernelSU](https://github.com/tiann/KernelSU) – Basis asli yang membuat KernelSU Next mungkin terjadi
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – Ekstensi penyembunyian root level kernel untuk KernelSU
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – SUSFS yang diporting sebagai modul kernel yang dapat dimuat
 

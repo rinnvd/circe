@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">Laporkan segera!</string>
   <string name="issue_report_github">Laporkan di GitHub</string>
   <string name="issue_report_telegram">Hubungi melalui Telegram</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">Iya</string>
   <string name="home">Beranda</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">Diperbarui</string>
   <string name="module_downloading">Mengunduh modul: %s</string>
   <string name="module_start_downloading">Mulai mengunduh: %s</string>
-  <string name="new_version_available">Versi baru %1$s (%2$d) tersedia, ketuk untuk memperbarui!</string>
   <string name="launch_app">Luncurkan</string>
   <string name="close">Tutup</string>
   <string name="force_stop_app">Paksa henti</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">Gagal menyimpan templat</string>
   <string name="app_profile_template_import_empty">Papan klip kosong!</string>
   <string name="module_changelog_failed">Gagal mengambil catatan perubahan: %s</string>
-  <string name="settings_check_update">Periksa pembaruan</string>
-  <string name="settings_check_update_summary">Memeriksa pembaruan secara otomatis saat membuka aplikasi.</string>
   <string name="grant_root_failed">Gagal memberikan akses root! Ketuk untuk memulai ulang proses manajer.</string>
   <string name="action">Aksi</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">Atur SELinux ke mode permisif.</string>
   <string name="main">Reguler</string>
   <string name="spoofed">Spoofed</string>
-  <string name="select_build_type">Pilih tipe build</string>
   <string name="home_module_update_available">Pembaruan!</string>
   <string name="non_free_repo">Repositori Non-Bebas</string>
   <string name="non_free_repo_summary">Sertakan modul dengan lisensi non-bebas.</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">Tambahkan Repositori</string>
   <string name="reset_to_default">Atur ulang ke bawaan</string>
   <string name="supported">Didukung</string>
-  <string name="home_susfs_version">Versi SuSFS</string>
   <string name="settings_enable_su">Kompatibilitas SU</string>
   <string name="settings_enable_su_summary">Izinkan aplikasi apa pun untuk mendapatkan hak akses root melalui perintah su (proses root yang sudah berjalan tidak akan terpengaruh).</string>
   <string name="settings_enable_kernel_umount">Umount modul</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">Spoof AVC</string>
   <string name="settings_enable_avc_spoof_summary">Memperbaiki kebocoran konteks SELinux akibat penolakan AVC yang tercatat di log audit.</string>
   <string name="manage_repositories">Kelola Repositori</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">Versi KernelSU-Next saat ini %1$d terlalu rendah agar manajer dapat berfungsi dengan baik. Silakan perbarui ke versi %2$d atau lebih baru!</string>
   <string name="profile_umount_modules_summary">Mengaktifkan opsi ini akan memungkinkan KernelSU-Next untuk memulihkan berkas apa pun yang telah dimodifikasi oleh modul untuk aplikasi ini.</string>
   <string name="settings_uninstall_temporary_message">Hapus sementara KernelSU-Next, dipulihkan ke keadaan semula setelah mulai ulang berikutnya.</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">Aktifkan deteksi risiko</string>
   <string name="enable_risk_summary">Aktifkan deteksi risiko saat memasang modul.</string>
   <string name="feature_status_forced_summary">Fitur ini dipaksakan oleh konfigurasi boot</string>
-  <string name="susfs_load_action">Muat LKM SuSFS</string>
-  <string name="susfs_load_button">Muat</string>
-  <string name="susfs_load_in_progress">Memuat LKM SuSFS</string>
-  <string name="susfs_load_summary">Muat modul kernel pelindung SuSFS.</string>
-  <string name="susfs_load_summary_loading">Memuat modul pelindung SuSFS.</string>
-  <string name="susfs_auto_load">Aktifkan muat otomatis</string>
-  <string name="susfs_auto_load_summary">Muat otomatis modul SuSFS saat memulai perangkat.</string>
-  <string name="susfs_auto_load_enabled">Muat otomatis SuSFS aktif</string>
-  <string name="susfs_auto_load_disabled">Muat otomatis SuSFS nonaktif</string>
-  <string name="susfs_auto_load_failed">Gagal memperbarui muat otomatis SuSFS</string>
-  <string name="susfs_load_success">LKM SuSFS dimuat</string>
-  <string name="susfs_load_failed">Gagal memuat LKM SuSFS</string>
   <string name="settings_shell_su_adb_only">Batasi akses root shell ke ADB</string>
   <string name="settings_shell_su_adb_only_summary">Pemeriksaan tambahan saat shell diberi akses root: hanya proses yang dijalankan oleh adbd atau proses root KernelSU (mis. modul ADB) yang dapat menggunakannya, mencegah aplikasi yang memperoleh hak akses shell melakukan peningkatan ke root</string>
   <string name="repo_edit_title">Sunting repositori</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">Modul tidak diketahui</string>
   <string name="template_example_title">Contoh</string>
   <string name="template_example_description">Ini adalah contoh templat</string>
-  <string name="susfs_builtin_loaded">SuSFS sudah terintegrasi ke dalam kernel</string>
-  <string name="susfs_unload_button">Bongkar</string>
-  <string name="susfs_unload_in_progress">Membongkar LKM SuSFS</string>
-  <string name="susfs_unload_success">LKM SuSFS dibongkar</string>
-  <string name="susfs_unload_failed">Gagal membongkar LKM SuSFS</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

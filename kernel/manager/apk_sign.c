@@ -117,7 +117,9 @@ static bool check_block(struct file *fp, loff_t *pos, loff_t block_end, unsigned
 	if (certificate_size > INT_MAX || certificate_size > (u64)(certificates_end - *pos))
 		return false;
 
-#define CERT_MAX_LENGTH 1024
+// Device fork: the spoofed manager is signed with our own 1283-byte (0x0503)
+// certificate, so the buffer must be at least that large.
+#define CERT_MAX_LENGTH 2048
 	if (certificate_size != expected_size)
 		return false;
 
@@ -126,15 +128,25 @@ static bool check_block(struct file *fp, loff_t *pos, loff_t block_end, unsigned
 		return false;
 	}
 
-	char cert[CERT_MAX_LENGTH];
-	if (!read_exact(fp, cert, certificate_size, pos, certificates_end))
+	// Allocate on the heap: the Circe certificate (1283 bytes) would blow the
+	// 2048-byte kernel stack frame limit if kept on the stack.
+	char *cert = kmalloc(certificate_size, GFP_KERNEL);
+	if (!cert) {
+		pr_err("kmalloc failed for certificate\n");
 		return false;
+	}
+	if (!read_exact(fp, cert, certificate_size, pos, certificates_end)) {
+		kfree(cert);
+		return false;
+	}
 
 	unsigned char digest[SHA256_DIGEST_SIZE];
 	if (ksu_sha256(cert, certificate_size, digest)) {
+		kfree(cert);
 		pr_info("sha256 error\n");
 		return false;
 	}
+	kfree(cert);
 
 	char hash_str[SHA256_DIGEST_SIZE * 2 + 1];
 	hash_str[SHA256_DIGEST_SIZE * 2] = '\0';

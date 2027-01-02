@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">Segnalacelo il prima possibile!</string>
   <string name="issue_report_github">Segnala su GitHub</string>
   <string name="issue_report_telegram">Contatto tramite Telegram</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">Conferma</string>
   <string name="home">Home</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">Aggiornato</string>
   <string name="module_downloading">Download modulo: %s</string>
   <string name="module_start_downloading">Inizio download: %s</string>
-  <string name="new_version_available">Nuova versione %1$s (%2$d) disponibile, tocca per aggiornare!</string>
   <string name="launch_app">Avvia</string>
   <string name="close">Chiudi</string>
   <string name="force_stop_app">Arresto forzato</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">Impossibile salvare il modello</string>
   <string name="app_profile_template_import_empty">Gli appunti sono vuoti!</string>
   <string name="module_changelog_failed">Recupero changelog non riuscito: %s</string>
-  <string name="settings_check_update">Controlla aggiornamenti</string>
-  <string name="settings_check_update_summary">Cerca automaticamente gli aggiornamenti all\'apertura dell\'applicazione.</string>
   <string name="grant_root_failed">Impossibile concedere il root! Tocca per riavviare il processo del manager.</string>
   <string name="action">Azione</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">Imposta SELinux in modalità permissiva.</string>
   <string name="main">Principale</string>
   <string name="spoofed">Spoofed</string>
-  <string name="select_build_type">Seleziona tipo di build</string>
   <string name="home_module_update_available">Aggiornamento!</string>
   <string name="non_free_repo">Repository Non-Free</string>
   <string name="non_free_repo_summary">Includi moduli con licenze non libere.</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">Aggiungi Repository</string>
   <string name="reset_to_default">Resetta a Predefinito</string>
   <string name="supported">Supportato</string>
-  <string name="home_susfs_version">Versione SuSFS</string>
   <string name="settings_enable_su">Compatibilità SU</string>
   <string name="settings_enable_su_summary">Consenti a qualsiasi app di ottenere privilegi di root tramite il comando su (i processi di root esistenti non saranno interessati).</string>
   <string name="settings_enable_kernel_umount">Kernel umount</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">Spoofing AVC</string>
   <string name="settings_enable_avc_spoof_summary">Correggi la perdita di contesto di selinux causata dal rifiuto di avc nel registro di controllo.</string>
   <string name="manage_repositories">Gestisci Repository</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">La versione attualmente installata di KernelSU-Next %1$d è troppo vecchia ed il manager non può funzionare correttamente. Si prega di aggiornare alla versione %2$d o successiva!</string>
   <string name="profile_umount_modules_summary">Abilitando questa opzione, KernelSU-Next potrà ripristinare tutti i file modificati dai moduli per questa app.</string>
   <string name="settings_uninstall_temporary_message">Disinstalla temporaneamente KernelSU-Next e recupera il suo stato originale dopo il prossimo riavvio.</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">Abilita rilevamento rischi</string>
   <string name="enable_risk_summary">Abilita il rilevamento dei rischi in fase di installazione per i moduli.</string>
   <string name="feature_status_forced_summary">Questa funzione è forzata dalla configurazione di avvio</string>
-  <string name="susfs_load_action">Carica SUSFS LKM</string>
-  <string name="susfs_load_button">Carica</string>
-  <string name="susfs_load_in_progress">Caricamento SUSFS LKM</string>
-  <string name="susfs_load_summary">Carica il modulo del kernel di protezione SUSFS.</string>
-  <string name="susfs_load_summary_loading">Caricamento del modulo di protezione SUSFS.</string>
-  <string name="susfs_auto_load">Abilita caricamento automatico</string>
-  <string name="susfs_auto_load_summary">Carica automaticamente il modulo SUSFS durante l\'avvio.</string>
-  <string name="susfs_auto_load_enabled">Caricamento automatico SUSFS attivato</string>
-  <string name="susfs_auto_load_disabled">Caricamento automatico SUSFS disabilitato</string>
-  <string name="susfs_auto_load_failed">Impossibile aggiornare il caricamento automatico SUSFS</string>
-  <string name="susfs_load_success">SUSFS LKM caricato</string>
-  <string name="susfs_load_failed">Impossibile caricare SUSFS LKM</string>
   <string name="settings_shell_su_adb_only">Limita shell root ad ADB</string>
   <string name="settings_shell_su_adb_only_summary">Controllo extra quando alla Shell vengono concessi i privilegi di root: solo i processi avviati da adbd o da un processo root KernelSU (ad esempio un modulo ADB) possono utilizzarli, impedendo alle app che ottengono privilegi di shell di elevarsi a root</string>
   <string name="repo_edit_title">Modifica Repository</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">Modulo Sconosciuto</string>
   <string name="template_example_title">Esempio</string>
   <string name="template_example_description">Questo è un modello di esempio</string>
-  <string name="susfs_builtin_loaded">SUSFS è integrato nel kernel</string>
-  <string name="susfs_unload_button">Rimuovi</string>
-  <string name="susfs_unload_in_progress">Rimuovendo SUSFS LKM</string>
-  <string name="susfs_unload_success">SUSFS LKM rimosso</string>
-  <string name="susfs_unload_failed">Impossibile rimuovere SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

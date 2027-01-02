@@ -37,7 +37,6 @@
 
 - Gestion du `su` et des accès root basée sur le noyau.
 - Système de modules basé sur [metamodules](https://kernelsu.org/guide/metamodule.html) : infrastructure extensible pour les modifications sans système.
-- Chargement intégré du pilote SUSFS LKM sur les appareils GKI 2.0.
 - Détection des risques qui bloque l’installation de modules suspects.
 - Prise en charge de la sauvegarde et de la restauration des modules et des profils d’application.
 - [Profil d'application](https://kernelsu.org/guide/app-profile.html) : enfermer le pouvoir root dans une cage.
@@ -99,6 +98,4 @@ Si vous souhaitez soutenir le projet :
 - [Genuine](https://github.com/brevent/genuine/) – Validation de signature APK v2
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Techniques de rootkit
 - [KernelSU](https://github.com/tiann/KernelSU) – La base originale qui a rendu KernelSU Next possible
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – Extension de masquage root au niveau du noyau pour KernelSU
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – SUSFS porté sous forme de module noyau chargement dynamique
 

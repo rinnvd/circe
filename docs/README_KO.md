@@ -37,7 +37,6 @@
 
 - 커널 기반 `su` 및 루트 접근 관리.
 - [metamodules](https://kernelsu.org/guide/metamodule.html) 기반 모듈 시스템: 시스템 없는 수정용 플러그인형 인프라.
-- GKI 2.0 기기에서 내장 SUSFS LKM 드라이버 로딩 지원.
 - 의심스러운 모듈 설치를 차단하는 위험 감지 기능.
 - 모듈 및 앱 프로필 백업 및 복원 지원.
 - [앱 프로필](https://kernelsu.org/guide/app-profile.html): 루트 권한을 케이지 안에 가둡니다.
@@ -99,6 +98,4 @@ KernelSU Next는 **4.4부터 6.18까지**의 Android 커널을 지원합니다.
 - [Genuine](https://github.com/brevent/genuine/) – APK v2 서명 검증
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Rootkit 기법
 - [KernelSU](https://github.com/tiann/KernelSU) – KernelSU Next를 가능하게 한 원본 기반
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – KernelSU용 커널 수준 루트 은폐 확장
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – 로드 가능한 커널 모듈로 포팅된 SUSFS
 

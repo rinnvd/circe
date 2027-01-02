@@ -37,7 +37,6 @@
 
 - 基于内核的 `su` 和超级用户权限管理。
 - 基于 [metamodules](https://kernelsu.org/guide/metamodule.html) 的模块系统：用于无系统修改的可插拔基础设施。
-- GKI 2.0 设备支持内置 SUSFS LKM 驱动加载。
 - 风险检测：阻止可疑模块被安装。
 - 支持备份和恢复模块及应用配置文件。
 - [应用配置文件](https://kernelsu.org/guide/app-profile.html)：把 Root 权限关进笼子里。
@@ -99,6 +98,4 @@ KernelSU Next 支持从 **4.4 到 6.18** 的 Android 内核。
 - [Genuine](https://github.com/brevent/genuine/) – APK v2 签名校验
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – rootkit 技术
 - [KernelSU](https://github.com/tiann/KernelSU) – 让 KernelSU Next 成为可能的原始基础
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – KernelSU 的内核级 root 隐藏扩展
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – 作为可加载内核模块移植的 SUSFS
 

@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">Melde es so schnell wie möglich!</string>
   <string name="issue_report_github">Meldung über GitHub</string>
   <string name="issue_report_telegram">Kontaktiere uns über Telegram</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">Bestätigen</string>
   <string name="home">Startseite</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">Aktualisiert</string>
   <string name="module_downloading">Modul wird heruntergeladen: %s</string>
   <string name="module_start_downloading">Start des Herunterladens: %s</string>
-  <string name="new_version_available">Neue Version %1$s (%2$d) ist verfügbar, klicke zum Aktualisieren!</string>
   <string name="launch_app">Start</string>
   <string name="close">Schließen</string>
   <string name="force_stop_app">Stopp erzwingen</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">Speichern der Vorlage fehlgeschlagen</string>
   <string name="app_profile_template_import_empty">Zwischenablage ist leer!</string>
   <string name="module_changelog_failed">Changelog konnte nicht abgerufen werden: %s</string>
-  <string name="settings_check_update">Nach Aktualisierungen suchen</string>
-  <string name="settings_check_update_summary">Automatische Suche nach Updates beim Öffnen der App.</string>
   <string name="grant_root_failed">Root konnte nicht gewährt werden! Tippen, um den Manager-Prozess neu zu starten.</string>
   <string name="action">Aktion</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">SELinux in den „Permissive“-Modus setzen.</string>
   <string name="main">Primär</string>
   <string name="spoofed">Vorgetäuscht</string>
-  <string name="select_build_type">Build-Typ auswählen</string>
   <string name="home_module_update_available">Aktualisieren!</string>
   <string name="non_free_repo">Nicht-freies Repository</string>
   <string name="non_free_repo_summary">Module mit nicht-freien Lizenzen einschließen.</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">Repository hinzufügen</string>
   <string name="reset_to_default">Auf Standard zurücksetzen</string>
   <string name="supported">Unterstützt</string>
-  <string name="home_susfs_version">SuSFS-Version</string>
   <string name="settings_enable_su">SU-Kompatibilität</string>
   <string name="settings_enable_su_summary">Allen Apps erlauben, Root-Rechte über den Befehl su zu erhalten (bestehende Root-Prozesse bleiben unberührt).</string>
   <string name="settings_enable_kernel_umount">Kernel-Umount</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">AVC-Spoofing</string>
   <string name="settings_enable_avc_spoof_summary">Behebt ein SELinux-Kontext-Leck durch AVC-Verweigerungen im Audit-Log.</string>
   <string name="manage_repositories">Repositorys verwalten</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">Die aktuelle KernelSU-Next-Version %1$d ist zu niedrig für diesen Manager. Bitte aktualisiere auf Version %2$d oder höher!</string>
   <string name="profile_umount_modules_summary">Wenn aktiviert, stellt KernelSU-Next alle durch Module geänderten Dateien für diese App wieder her.</string>
   <string name="settings_uninstall_temporary_message">Vorübergehende Deinstallation von KernelSU-Next, Wiederherstellung des ursprünglichen Zustands nach dem nächsten Neustart.</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">Risikoerkennung aktivieren</string>
   <string name="enable_risk_summary">Risikoerkennung bei der Modulinstallation aktivieren.</string>
   <string name="feature_status_forced_summary">Dieses Feature wird durch die Boot-Konfiguration erzwungen</string>
-  <string name="susfs_load_action">SUSFS-LKM laden</string>
-  <string name="susfs_load_button">Laden</string>
-  <string name="susfs_load_in_progress">SUSFS-LKM wird geladen</string>
-  <string name="susfs_load_summary">SUSFS-Schutz-Kernelmodul laden.</string>
-  <string name="susfs_load_summary_loading">SUSFS-Schutzmodul wird geladen.</string>
-  <string name="susfs_auto_load">Automatisches Laden aktivieren</string>
-  <string name="susfs_auto_load_summary">SUSFS-Modul beim Systemstart automatisch laden.</string>
-  <string name="susfs_auto_load_enabled">Automatisches Laden für SUSFS aktiviert</string>
-  <string name="susfs_auto_load_disabled">Automatisches Laden für SUSFS deaktiviert</string>
-  <string name="susfs_auto_load_failed">Automatisches Laden für SUSFS konnte nicht aktualisiert werden</string>
-  <string name="susfs_load_success">SUSFS-LKM geladen</string>
-  <string name="susfs_load_failed">SUSFS-LKM konnte nicht geladen werden</string>
   <string name="settings_shell_su_adb_only">Shell-Root auf ADB beschränken</string>
   <string name="settings_shell_su_adb_only_summary">Zusätzliche Prüfung, wenn Shell Root-Rechte erhält: Nur Prozesse, die von adbd oder einem KernelSU-Root-Prozess (z. B. einem ADB-Modul) gestartet wurden, dürfen sie nutzen. Verhindert, dass Apps mit Shell-Rechten zu Root eskalieren.</string>
   <string name="repo_edit_title">Repository bearbeiten</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">Unbekanntes Modul</string>
   <string name="template_example_title">Beispiel</string>
   <string name="template_example_description">Dies ist eine Beispielvorlage</string>
-  <string name="susfs_builtin_loaded">SUSFS ist im Kernel integriert</string>
-  <string name="susfs_unload_button">Entladen</string>
-  <string name="susfs_unload_in_progress">SUSFS-LKM wird entladen</string>
-  <string name="susfs_unload_success">SUSFS-LKM entladen</string>
-  <string name="susfs_unload_failed">SUSFS-LKM konnte nicht entladen werden</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

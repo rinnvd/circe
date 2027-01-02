@@ -37,7 +37,6 @@
 
 - จัดการการเข้าถึงรูทและ `su` บนพื้นฐานเคอร์เนล
 - ระบบโมดูลตาม [metamodules](https://kernelsu.org/guide/metamodule.html): โครงสร้างที่สามารถเสียบปลั๊กได้สำหรับการปรับเปลี่ยนแบบไม่แทรกแซงระบบ
-- การโหลดไดรเวอร์ SUSFS LKM ในตัวสำหรับอุปกรณ์ GKI 2.0
 - การตรวจจับความเสี่ยงที่ป้องกันการติดตั้งโมดูลที่น่าสงสัย
 - รองรับการสำรองข้อมูลและกู้คืนโมดูลและโปรไฟล์แอป
 - [App Profile](https://kernelsu.org/guide/app-profile.html): จำกัดสิทธิ์ของรูทไว้ในกรง
@@ -99,6 +98,4 @@ KernelSU Next รองรับเคอร์เนล Android ตั้งแ
 - [Genuine](https://github.com/brevent/genuine/) – การตรวจสอบลายเซ็น APK v2
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – เทคนิค rootkit
 - [KernelSU](https://github.com/tiann/KernelSU) – ฐานดั้งเดิมที่ทำให้ KernelSU Next เกิดขึ้นได้
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – ส่วนขยายการปกปิด root ระดับเคอร์เนลสำหรับ KernelSU
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – SUSFS ที่ถูก port เป็นโมดูลเคอร์เนลแบบโหลดได้
 

@@ -81,7 +81,6 @@ import com.rifsxd.ksunext.ui.theme.ORANGE
 import com.rifsxd.ksunext.ui.util.*
 import com.rifsxd.ksunext.ui.webui.WebUIActivity
 import com.rifsxd.ksunext.ui.util.restartActivity
-import com.rifsxd.ksunext.ui.util.module.LatestVersionInfo
 import com.rifsxd.ksunext.ui.viewmodel.ModuleViewModel
 import com.rifsxd.ksunext.ui.LocalNavBarEnabled
 import com.rifsxd.ksunext.ui.LocalScrollState 
@@ -255,13 +254,6 @@ fun HomeScreen(navigator: DestinationsNavigator) {
                 )
             }
 
-            val checkUpdate =
-                LocalContext.current.getSharedPreferences("settings", Context.MODE_PRIVATE)
-                    .getBoolean("check_update", true)
-            if (checkUpdate) {
-                UpdateCard()
-            }
-
             InfoCard(autoExpand = developerOptionsEnabled)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 IssueReportCard(shape = stackShape(isFirst = true))
@@ -414,144 +406,6 @@ private fun ModuleCard(onClick: (() -> Unit)? = null) {
                 },
                 style = MaterialTheme.typography.labelLarge
             )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun UpdateCard() {
-    val context = LocalContext.current
-    val latestVersionInfo = LatestVersionInfo()
-    
-    var preferSpoofed by remember { mutableStateOf(false) }
-    
-    val newVersion by produceState(initialValue = latestVersionInfo, key1 = preferSpoofed) {
-        value = withContext(Dispatchers.IO) {
-            checkNewVersion(preferSpoofed)
-        }
-    }
-
-    val currentVersionCode = getManagerVersion(context).second
-    val newVersionCode = newVersion.versionCode
-    val newVersionUrl = newVersion.downloadUrl
-    val changelog = newVersion.changelog
-    val newVersionTag = newVersion.versionTag
-
-    val uriHandler = LocalUriHandler.current
-    val title = stringResource(id = R.string.module_changelog)
-    val updateText = stringResource(id = R.string.module_update)
-
-    AnimatedVisibility(
-        visible = newVersionCode > currentVersionCode,
-        enter = fadeIn() + expandVertically(),
-        exit = shrinkVertically() + fadeOut()
-    ) {
-        val updateDialog = rememberConfirmDialog(onConfirm = { uriHandler.openUri(newVersionUrl) })
-        Card(
-            shape = MaterialTheme.shapes.extraLarge,
-            modifier = Modifier
-                .clip(MaterialTheme.shapes.extraLarge)
-                .clickable {
-                    if (changelog.isEmpty()) {
-                        uriHandler.openUri(newVersionUrl)
-                    } else {
-                        updateDialog.showConfirm(
-                            title = title,
-                            content = changelog,
-                            markdown = true,
-                            confirm = updateText
-                        )
-                    }
-                },
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-            )
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Update,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                        modifier = Modifier.padding(end = 20.dp)
-                    )
-                    Text(
-                        text = if (!newVersionTag.isNullOrEmpty()) {
-                            stringResource(id = R.string.new_version_available, newVersionTag, newVersionCode)
-                        } else {
-                            stringResource(id = R.string.new_version_available, "", newVersionCode)
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onTertiaryContainer
-                    )
-                }
-                
-                Spacer(modifier = Modifier.height(20.dp))
-                
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(id = R.string.select_build_type),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-
-                    val buildTypeButtonColors = ToggleButtonDefaults.toggleButtonColors(
-                        containerColor = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.12f),
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        checkedContainerColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        checkedContentColor = MaterialTheme.colorScheme.tertiaryContainer
-                    )
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectableGroup(),
-                        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-                    ) {
-                        ToggleButton(
-                            checked = !preferSpoofed,
-                            onCheckedChange = { preferSpoofed = false },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .semantics { role = Role.RadioButton },
-                            colors = buildTypeButtonColors,
-                            shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-                        ) {
-                            Text(stringResource(id = R.string.main), style = MaterialTheme.typography.labelLarge)
-                        }
-                        ToggleButton(
-                            checked = preferSpoofed,
-                            onCheckedChange = { preferSpoofed = true },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .semantics { role = Role.RadioButton },
-                            colors = buildTypeButtonColors,
-                            shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-                        ) {
-                            Text(stringResource(id = R.string.spoofed), style = MaterialTheme.typography.labelLarge)
-                        }
-                    }
-                }
-            }
         }
     }
 }
@@ -936,9 +790,6 @@ private data class HomeInfoSnapshot(
     val hookMode: String? = null,
     val metaModule: String? = null,
     val metaInfo: ModuleViewModel.ModuleInfo? = null,
-    val suSFS: String? = null,
-    val suSFSVersion: String? = null,
-    val suSFSVariant: String? = null,
     val zygiskEnabled: Boolean = false,
     val zygiskInfo: ModuleViewModel.ModuleInfo? = null,
     val unameRelease: String = "",
@@ -960,9 +811,6 @@ private fun buildHomeInfoSnapshot(
     }
     val metaModule = if (ksuVersion == null) null else getMetaModule()
     val metaInfo = if (metaModule == null) null else moduleList.firstOrNull { it.isMetaModule }
-    val suSFS = if (ksuVersion == null) null else getSuSFS()
-    val suSFSVersion = if (suSFS == "Supported" && ksuVersion != null) getSuSFSVersion() else null
-    val suSFSVariant = if (suSFS == "Supported" && ksuVersion != null) getSuSFSVariant() else null
     val zygiskEnabled = if (ksuVersion == null) false else Natives.isZygiskEnabled()
     val zygiskInfo = if (!zygiskEnabled) null else moduleList.firstOrNull { it.isZygisk && it.enabled }
     val uname = kotlin.runCatching { Os.uname() }.getOrNull()
@@ -982,9 +830,6 @@ private fun buildHomeInfoSnapshot(
         hookMode = hookMode,
         metaModule = metaModule,
         metaInfo = metaInfo,
-        suSFS = suSFS,
-        suSFSVersion = suSFSVersion,
-        suSFSVariant = suSFSVariant,
         zygiskEnabled = zygiskEnabled,
         zygiskInfo = zygiskInfo,
         unameRelease = uname?.release.orEmpty(),
@@ -1102,15 +947,6 @@ private fun InfoCard(autoExpand: Boolean = false) {
                         icon = Icons.Filled.SettingsSuggest
                     )
 
-                    if (homeInfo.suSFS == "Supported") {
-                        Spacer(Modifier.height(16.dp))
-                        InfoCardItem(
-                            label = stringResource(R.string.home_susfs_version),
-                            content = "${stringResource(R.string.supported)} | ${homeInfo.suSFSVersion ?: stringResource(R.string.unavailable)} (${homeInfo.suSFSVariant ?: stringResource(R.string.unavailable)})",
-                            icon = painterResource(R.drawable.ic_sus),
-                        )
-                    }
-
                     if (homeInfo.zygiskEnabled) {
                         Spacer(Modifier.height(16.dp))
                         val zygiskInfo = homeInfo.zygiskInfo
@@ -1211,7 +1047,7 @@ fun ContributorsCard(shape: Shape = MaterialTheme.shapes.extraLarge) {
             name = "Rifat Azad",
             githubUrl = "https://github.com/rifsxd",
             role = stringResource(R.string.contributor_lead_developer),
-            donationUrl = "https://github.com/KernelSU-Next/KernelSU-Next/tree/dev?tab=readme-ov-file#-donations"
+            donationUrl = "https://github.com/rinnvd/circe"
         ),
         Contributor(
             login = "tiann",

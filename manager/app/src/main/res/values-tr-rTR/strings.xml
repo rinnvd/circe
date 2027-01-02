@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">Mümkün olan en kısa sürede bildirin!</string>
   <string name="issue_report_github">GitHub ile bildirin</string>
   <string name="issue_report_telegram">Telegram üzerinden iletişim kurun</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">Onayla</string>
   <string name="home">Ana Ekran</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">Güncellendi</string>
   <string name="module_downloading">Modül indiriliyor: %s</string>
   <string name="module_start_downloading">İndirme başlıyor: %s</string>
-  <string name="new_version_available">Yeni sürüm %1$s (%2$d) mevcut, güncellemek için tıklayın!</string>
   <string name="launch_app">Başlat</string>
   <string name="close">Kapat</string>
   <string name="force_stop_app">Durmaya zorla</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">Şablon kaydedilemedi</string>
   <string name="app_profile_template_import_empty">Pano boş!</string>
   <string name="module_changelog_failed">Değişiklik notları alınamadı: %s</string>
-  <string name="settings_check_update">Güncellemeleri kontrol et</string>
-  <string name="settings_check_update_summary">Uygulamayı açarken güncellemeleri otomatik denetle.</string>
   <string name="grant_root_failed">Kök erişimi verilemedi! Yönetici işlemini yeniden başlatmak için dokunun.</string>
   <string name="action">Eylem</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">SELinux\'u serbest moda ayarlayın.</string>
   <string name="main">Ana</string>
   <string name="spoofed">Taklit</string>
-  <string name="select_build_type">Yapı türünü seçin</string>
   <string name="home_module_update_available">Güncelle!</string>
   <string name="non_free_repo">Özgür Olmayan Depo</string>
   <string name="non_free_repo_summary">Özgür olmayan lisanslara sahip modülleri dahil edin.</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">Depo Ekle</string>
   <string name="reset_to_default">Varsayılana Sıfırla</string>
   <string name="supported">Destekleniyor</string>
-  <string name="home_susfs_version">SuSFS sürümü</string>
   <string name="settings_enable_su">SU uyumluluğu</string>
   <string name="settings_enable_su_summary">Geçici olarak herhangi bir uygulamanın su komutu aracılığıyla root ayrıcalıkları elde etmesini devre dışı bırakır (mevcut root işlemleri etkilenmez).</string>
   <string name="settings_enable_kernel_umount">Çekirdek bağlantısı</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">AVC taklidi</string>
   <string name="settings_enable_avc_spoof_summary">Denetim günlüğünde avc reddi nedeniyle oluşan selinux bağlam sızıntısını düzeltin.</string>
   <string name="manage_repositories">Depoları Yönet</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">Geçerli KernelSU Next sürümü %1$d, yöneticinin düzgün çalışması için çok düşük. Lütfen %2$d veya daha yüksek bir sürüme yükseltin!</string>
   <string name="profile_umount_modules_summary">Bu seçeneğin etkinleştirilmesi, KernelSU Next\'in bu uygulama için modüller tarafından değiştirilen tüm dosyaları geri yüklemesine izin verecektir.</string>
   <string name="settings_uninstall_temporary_message">KernelSU\'yu geçici olarak kaldırın, bir sonraki yeniden başlatmadan sonra orijinal duruma geri dönün.</string>
@@ -326,18 +321,6 @@
   <string name="enable_risk">Enable risk detection</string>
   <string name="enable_risk_summary">Enable install-time risk detection for modules.</string>
   <string name="feature_status_forced_summary">This feature is forced by boot config</string>
-  <string name="susfs_load_action">Load SUSFS LKM</string>
-  <string name="susfs_load_button">Load</string>
-  <string name="susfs_load_in_progress">Loading SUSFS LKM</string>
-  <string name="susfs_load_summary">Load the SUSFS guard kernel module.</string>
-  <string name="susfs_load_summary_loading">Loading the SUSFS guard module.</string>
-  <string name="susfs_auto_load">Enable auto load</string>
-  <string name="susfs_auto_load_summary">Automatically load the SUSFS module during startup.</string>
-  <string name="susfs_auto_load_enabled">SUSFS auto-load enabled</string>
-  <string name="susfs_auto_load_disabled">SUSFS auto-load disabled</string>
-  <string name="susfs_auto_load_failed">Failed to update SUSFS auto-load</string>
-  <string name="susfs_load_success">SUSFS LKM loaded</string>
-  <string name="susfs_load_failed">Failed to load SUSFS LKM</string>
   <string name="settings_shell_su_adb_only">Restrict shell root to ADB</string>
   <string name="settings_shell_su_adb_only_summary">Extra check when Shell is granted root: only processes spawned by adbd or a KernelSU root process (e.g. an ADB module) can use it, preventing apps that obtain shell privileges from escalating to root</string>
   <string name="repo_edit_title">Edit Repository</string>
@@ -366,11 +349,6 @@
   <string name="module_unknown">Unknown Module</string>
   <string name="template_example_title">Example</string>
   <string name="template_example_description">This is an example template</string>
-  <string name="susfs_builtin_loaded">SUSFS is built into the kernel</string>
-  <string name="susfs_unload_button">Unload</string>
-  <string name="susfs_unload_in_progress">Unloading SUSFS LKM</string>
-  <string name="susfs_unload_success">SUSFS LKM unloaded</string>
-  <string name="susfs_unload_failed">Failed to unload SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

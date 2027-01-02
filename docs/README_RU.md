@@ -37,7 +37,6 @@
 
 - Управление доступом root и `su` на основе ядра.
 - Система модулей на базе [metamodules](https://kernelsu.org/guide/metamodule.html): подключаемая инфраструктура для системных модификаций.
-- Встроенная загрузка драйвера SUSFS LKM для устройств GKI 2.0.
 - Обнаружение рисков, блокирующее установку подозрительных модулей.
 - Поддержка резервного копирования и восстановления модулей и профилей приложений.
 - [Профиль приложения](https://kernelsu.org/guide/app-profile.html): ограничивает право root в безопасной клетке.
@@ -99,6 +98,4 @@ KernelSU Next поддерживает ядра Android с **4.4 до 6.18**.
 - [Genuine](https://github.com/brevent/genuine/) – Проверка подписи APK v2
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Техники rootkit
 - [KernelSU](https://github.com/tiann/KernelSU) – Исходная база, благодаря которой стал возможен KernelSU Next
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – Расширение скрытия root уровня ядра для KernelSU
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – SUSFS, портированный как загружаемый модуль ядра
 

@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">請儘快告知我們！</string>
   <string name="issue_report_github">透過 GitHub 反饋</string>
   <string name="issue_report_telegram">透過 Telegram 反饋</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">確認</string>
   <string name="home">首頁</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">重新啟動以完成更新</string>
   <string name="module_downloading">正在下載模組：%s</string>
   <string name="module_start_downloading">準備下載模組：%s</string>
-  <string name="new_version_available">發現新版本：%1$s，點此升級。</string>
   <string name="launch_app">啟動</string>
   <string name="close">關閉</string>
   <string name="force_stop_app">強制停止</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">範本儲存失敗</string>
   <string name="app_profile_template_import_empty">剪貼簿是空的</string>
   <string name="module_changelog_failed">獲取更新日誌失敗：%s</string>
-  <string name="settings_check_update">檢查更新</string>
-  <string name="settings_check_update_summary">開啟本應用程式時，自動檢查更新</string>
   <string name="grant_root_failed">獲取 root 失敗！點擊以重新啟動管理器。</string>
   <string name="action">執行</string>
   <string name="webui">WebUI</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">設定 SELinux 為寬容模式。</string>
   <string name="main">主要的</string>
   <string name="spoofed"></string>
-  <string name="select_build_type">選擇建置類型</string>
   <string name="home_module_update_available">更新可用！</string>
   <string name="non_free_repo">非自由軟體儲存庫</string>
   <string name="non_free_repo_summary">包含使用非自由許可協議的模組。</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">新增儲存庫</string>
   <string name="reset_to_default">重設為預設值</string>
   <string name="supported">支援</string>
-  <string name="home_susfs_version">SuSFS 版本</string>
   <string name="settings_enable_su">傳統 SU 命令支援</string>
   <string name="settings_enable_su_summary">暫時禁止任何應用程式透過 su 命令取得 Root 權限（現有的 Root 程序不受影響）。</string>
   <string name="settings_enable_kernel_umount">核心層級移除模組</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">AVC spoofing</string>
   <string name="settings_enable_avc_spoof_summary">修復日誌中 avc denial 導致的 Selinux 上下文洩漏。</string>
   <string name="manage_repositories">管理儲存庫</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">目前 KernelSU-Next 版本 %1$d 過低，管理員無法正常工作，請升級內核 KernelSU-Next 版本至 %2$d 或以上！</string>
   <string name="profile_umount_modules_summary">啟用選項後，KernelSU 會將應用程式內遭模組修改的檔案恢復原狀。</string>
   <string name="settings_uninstall_temporary_message">暫時移除 KernelSU Next， 設備下次重新啓動後還原至原始狀態。</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">啟用風險偵測</string>
   <string name="enable_risk_summary">啟用模組安裝時的風險偵測。</string>
   <string name="feature_status_forced_summary">此功能是由開機設定所強制啟用的</string>
-  <string name="susfs_load_action">載入 SUSFS LKM</string>
-  <string name="susfs_load_button">載入</string>
-  <string name="susfs_load_in_progress">載入 SUSFS LKM 中</string>
-  <string name="susfs_load_summary">載入 SUSFS 防護核心模組。</string>
-  <string name="susfs_load_summary_loading">載入 SUSFS 防護核心模組中。</string>
-  <string name="susfs_auto_load">啟用自動載入</string>
-  <string name="susfs_auto_load_summary">在啟動時自動載入 SUSFS 模組。</string>
-  <string name="susfs_auto_load_enabled">已啟用 SUSFS 自動載入</string>
-  <string name="susfs_auto_load_disabled">已停用 SUSFS 自動載入</string>
-  <string name="susfs_auto_load_failed">更新 SUSFS 自動載入失敗</string>
-  <string name="susfs_load_success">已載入 SUSFS LKM</string>
-  <string name="susfs_load_failed">載入 SUSFS LKM 失敗</string>
   <string name="settings_shell_su_adb_only">Restrict shell root to ADB</string>
   <string name="settings_shell_su_adb_only_summary">Extra check when Shell is granted root: only processes spawned by adbd or a KernelSU root process (e.g. an ADB module) can use it, preventing apps that obtain shell privileges from escalating to root</string>
   <string name="repo_edit_title">Edit Repository</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">Unknown Module</string>
   <string name="template_example_title">範例</string>
   <string name="template_example_description">This is an example template</string>
-  <string name="susfs_builtin_loaded">SUSFS is built into the kernel</string>
-  <string name="susfs_unload_button">Unload</string>
-  <string name="susfs_unload_in_progress">Unloading SUSFS LKM</string>
-  <string name="susfs_unload_success">SUSFS LKM unloaded</string>
-  <string name="susfs_unload_failed">Failed to unload SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

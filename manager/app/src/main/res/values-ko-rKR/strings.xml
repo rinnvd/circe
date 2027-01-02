@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">가능한 빨리 보고해주세요!</string>
   <string name="issue_report_github">GitHub에 보고</string>
   <string name="issue_report_telegram">텔레그램으로 문의</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">확인</string>
   <string name="home">홈</string>
@@ -113,7 +113,6 @@
   <string name="module_updated">업데이트됨</string>
   <string name="module_downloading">모듈 다운로드 중: %s</string>
   <string name="module_start_downloading">다운로드 시작됨: %s</string>
-  <string name="new_version_available">새로운 버전 %1$s (%2$d)이 존재합니다. 클릭하여 업그레이드 하세요!</string>
   <string name="launch_app">실행</string>
   <string name="close">닫기</string>
   <string name="force_stop_app">강제 종료</string>
@@ -147,8 +146,6 @@
   <string name="app_profile_template_save_failed">템플릿 저장 실패</string>
   <string name="app_profile_template_import_empty">클립보드가 비어 있습니다!</string>
   <string name="module_changelog_failed">업데이트 내역 가져오기 실패: %s</string>
-  <string name="settings_check_update">업데이트 확인</string>
-  <string name="settings_check_update_summary">앱 실행시 자동으로 업데이트을 확인합니다.</string>
   <string name="grant_root_failed">루트 권한을 획득할 수 없습니다! 탭하여 메니저 프로세스를 다시 시작하세요.</string>
   <string name="action">작업</string>
   <string name="webui">WebUI</string>
@@ -220,7 +217,6 @@
   <string name="set_selinux_summary">SELinux 상태를 허용 모드로 바꿉니다</string>
   <string name="main">메인</string>
   <string name="spoofed">스푸핑</string>
-  <string name="select_build_type">빌드 유형 선택</string>
   <string name="home_module_update_available">업데이트 가능!</string>
   <string name="non_free_repo">비자유 라이선스 저장소</string>
   <string name="non_free_repo_summary">비자유 라이선스가 적용된 모듈을 포함하세요.</string>
@@ -228,7 +224,6 @@
   <string name="add_repository">저장소 추가</string>
   <string name="reset_to_default">기본값으로 재설정</string>
   <string name="supported">지원됨</string>
-  <string name="home_susfs_version">SuSFS 버전</string>
   <string name="settings_enable_su">SU 호환성</string>
   <string name="settings_enable_su_summary">su 명령어를 통해 앱이 루트권한을 얻는것을 허용합니다. (기존 루트 프로세스는 영향받지 않습니다)</string>
   <string name="settings_enable_kernel_umount">커널 Umount</string>
@@ -236,7 +231,7 @@
   <string name="settings_enable_avc_spoof">AVC 스푸핑</string>
   <string name="settings_enable_avc_spoof_summary">감사 로그에서 avc 거부로 인해 발생한 selinux 컨텍스트 누수를 수정하세요.</string>
   <string name="manage_repositories">저장소 관리</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">KernelSU Next 버전 %1$d이 너무 낮아서 Manager가 작동하지 않습니다. %2$d 이상의 버전을 사용하세요!</string>
   <string name="profile_umount_modules_summary">이 옵션이 활성화되면, KernelSU는 이 앱에 대한 모듈의 모든 수정사항을 복구합니다.</string>
   <string name="settings_uninstall_temporary_message">임시로 KernelSU를 삭제하고, 다음 재부팅에 원래대로 복구합니다.</string>
@@ -326,18 +321,6 @@
   <string name="enable_risk">위험 탐지 활성화</string>
   <string name="enable_risk_summary">모듈에 대해 설치 시점 위험 탐지를 활성화합니다.</string>
   <string name="feature_status_forced_summary">이 기능은 부팅 구성에 의해 강제됩니다</string>
-  <string name="susfs_load_action">SUSFS LKM 불러오기</string>
-  <string name="susfs_load_button">불러오기</string>
-  <string name="susfs_load_in_progress">SUSFS LKM 불러오는 중</string>
-  <string name="susfs_load_summary">SUSFS 가드 커널 모듈을 로드합니다.</string>
-  <string name="susfs_load_summary_loading">SUSFS 가드 모듈을 로드 중입니다.</string>
-  <string name="susfs_auto_load">자동 로드 사용</string>
-  <string name="susfs_auto_load_summary">시작 시 SUSFS 모듈을 자동으로 로드합니다.</string>
-  <string name="susfs_auto_load_enabled">SUSFS 자동 로드 활성화됨</string>
-  <string name="susfs_auto_load_disabled">SUSFS 자동 로드 비활성화됨</string>
-  <string name="susfs_auto_load_failed">SUSFS 자동 로드 업데이트에 실패했습니다</string>
-  <string name="susfs_load_success">SUSFS LKM 불러오기 성공</string>
-  <string name="susfs_load_failed">SUSFS LKM을 불러오지 못했습니다</string>
   <string name="settings_shell_su_adb_only">셸 루트를 ADB로 제한합니다</string>
   <string name="settings_shell_su_adb_only_summary">쉘이 루트 권한을 부여받았을 때 추가 확인: adbd 또는 커널이 생성한 프로세스만 실행됩니다SU 루트 프로세스(예: ADB 모듈)가 이를 사용할 수 있어, 셸 권한을 획득한 앱이 루트 권한으로 상승하는 것을 방지합니다</string>
   <string name="repo_edit_title">저장소 편집</string>
@@ -366,11 +349,6 @@
   <string name="module_unknown">알 수 없는 모듈</string>
   <string name="template_example_title">예제</string>
   <string name="template_example_description">이것은 템플릿 예제입니다</string>
-  <string name="susfs_builtin_loaded">SUSFS는 커널에 내장되어 있습니다</string>
-  <string name="susfs_unload_button">로드 해제</string>
-  <string name="susfs_unload_in_progress">SUSFS LKM 해제 중</string>
-  <string name="susfs_unload_success">SUSFS LKM 해제 완료</string>
-  <string name="susfs_unload_failed">SUSFS LKM을 해제하지 못했습니다</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>

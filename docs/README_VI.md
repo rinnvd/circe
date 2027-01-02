@@ -37,7 +37,6 @@
 
 - Quản lý quyền root và `su` dựa trên kernel.
 - Hệ thống mô-đun dựa trên [metamodules](https://kernelsu.org/guide/metamodule.html): hạ tầng có thể cắm thêm cho các thay đổi không cần thay đổi hệ thống.
-- Tải driver SUSFS LKM tích hợp sẵn cho thiết bị GKI 2.0.
 - Phát hiện rủi ro chặn cài đặt các mô-đun đáng ngờ.
 - Hỗ trợ sao lưu và khôi phục mô-đun và hồ sơ ứng dụng.
 - [Hồ sơ ứng dụng](https://kernelsu.org/guide/app-profile.html): khóa quyền root trong một chiếc lồng.
@@ -99,6 +98,4 @@ Nếu bạn muốn hỗ trợ dự án:
 - [Genuine](https://github.com/brevent/genuine/) – Xác thực chữ ký APK v2
 - [Diamorphine](https://github.com/m0nad/Diamorphine) – Kỹ thuật rootkit
 - [KernelSU](https://github.com/tiann/KernelSU) – Nền tảng gốc khiến KernelSU Next trở nên khả thi
-- [Susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) – Tiện ích ẩn root ở cấp kernel cho KernelSU
-- [Susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm) – SUSFS được port sang dạng mô-đun kernel có thể tải
 

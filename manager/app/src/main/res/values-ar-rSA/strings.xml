@@ -5,7 +5,7 @@
   <string name="issue_report_body_2">بلغ في أسرع وقت!</string>
   <string name="issue_report_github">أبلغ على GitHub</string>
   <string name="issue_report_telegram">تواصل عبر تيليجرام</string>
-  <string name="issue_report_github_link">https://github.com/KernelSU-Next/KernelSU-Next/issues</string>
+  <string name="issue_report_github_link">https://github.com/rinnvd/circe/issues</string>
   <string name="issue_report_telegram_link">https://t.me/ksunext</string>
   <string name="confirm">تأكيد</string>
   <string name="home">الصفحة الرئيسية</string>
@@ -112,7 +112,6 @@
   <string name="module_updated">محدث</string>
   <string name="module_downloading">جارٍ تنزيل الوحدة: %s</string>
   <string name="module_start_downloading">بدء التنزيل: %s</string>
-  <string name="new_version_available">الإصدار الجديد %1$s (%2$d) متاح، انقر للترقية!</string>
   <string name="launch_app">تشغيل</string>
   <string name="close">إغلاق</string>
   <string name="force_stop_app">إيقاف قسري</string>
@@ -146,8 +145,6 @@
   <string name="app_profile_template_save_failed">فشل حفظ القالب</string>
   <string name="app_profile_template_import_empty">الحافظة فارغة!</string>
   <string name="module_changelog_failed">فشل جلب سجل التغييرات: %s</string>
-  <string name="settings_check_update">التحقق من وجود تحديثات</string>
-  <string name="settings_check_update_summary">التحقق تلقائيًا من وجود تحديثات عند فتح التطبيق.</string>
   <string name="grant_root_failed">تعذّر منح صلاحيات الجذر! انقر لإعادة تشغيل عملية المدير.</string>
   <string name="action">إجراء</string>
   <string name="webui">واجهة الويب</string>
@@ -219,7 +216,6 @@
   <string name="set_selinux_summary">تعيين SELinux إلى الوضع المتساهل.</string>
   <string name="main">الرئيسية</string>
   <string name="spoofed">مقلد</string>
-  <string name="select_build_type">حدد نوع البناء</string>
   <string name="home_module_update_available">تحديث!</string>
   <string name="non_free_repo">مستودع مغلق المصدر</string>
   <string name="non_free_repo_summary">تضمين وحدات ذات تراخيص غير حرة.</string>
@@ -227,7 +223,6 @@
   <string name="add_repository">إضافة مستودع</string>
   <string name="reset_to_default">إعادة التعيين إلى الوضع الافتراضي</string>
   <string name="supported">مدعوم</string>
-  <string name="home_susfs_version">إصدار SUSFS</string>
   <string name="settings_enable_su">توافق SU</string>
   <string name="settings_enable_su_summary">السماح لأي تطبيق بالحصول على صلاحيات الجذر عبر أمر su (لن تتأثر عمليات الجذر الحالية).</string>
   <string name="settings_enable_kernel_umount">فصل التركيب عن طريق النواة</string>
@@ -235,7 +230,7 @@
   <string name="settings_enable_avc_spoof">انتحال AVC</string>
   <string name="settings_enable_avc_spoof_summary">إصلاح تسرب سياق SELinux الناتج عن رفض AVC في سجل التدقيق.</string>
   <string name="manage_repositories">إدارة المستودعات</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Circe</string>
   <string name="require_kernel_version">إصدار KernelSU-Next الحالي %1$d أقل من الحد المطلوب لعمل المدير بشكل صحيح. يرجى الترقية إلى الإصدار %2$d أو أحدث!</string>
   <string name="profile_umount_modules_summary">سيؤدي تمكين هذا الخِيار إلى السماح لـ KernelSU-Next باستعادة أي ملفات تم تعديلها بواسطة الوحدات لهذا التطبيق.</string>
   <string name="settings_uninstall_temporary_message">إلغاء تثبيت KernelSU-Next مؤقتًا، واستعادة الحالة الأصلية بعد إعادة التشغيل التالية.</string>
@@ -325,18 +320,6 @@
   <string name="enable_risk">تفعيل كشف المخاطر</string>
   <string name="enable_risk_summary">تفعيل كشف المخاطر عند تثبيت الوحدات.</string>
   <string name="feature_status_forced_summary">تُفرض هذه الميزة بواسطة إعدادات الإقلاع</string>
-  <string name="susfs_load_action">تحميل SUSFS LKM</string>
-  <string name="susfs_load_button">تحميل</string>
-  <string name="susfs_load_in_progress">جارٍ تحميل SUSFS LKM</string>
-  <string name="susfs_load_summary">تحميل وحدة نواة الحماية SUSFS.</string>
-  <string name="susfs_load_summary_loading">جارٍ تحميل وحدة الحماية SUSFS.</string>
-  <string name="susfs_auto_load">تفعيل التحميل التلقائي</string>
-  <string name="susfs_auto_load_summary">تحميل وحدة SUSFS تلقائيًا أثناء بدء التشغيل.</string>
-  <string name="susfs_auto_load_enabled">تم تفعيل التحميل التلقائي لـ SUSFS</string>
-  <string name="susfs_auto_load_disabled">تم تعطيل التحميل التلقائي لـ SUSFS</string>
-  <string name="susfs_auto_load_failed">تعذّر تحديث التحميل التلقائي لـ SUSFS</string>
-  <string name="susfs_load_success">تم تحميل SUSFS LKM</string>
-  <string name="susfs_load_failed">تعذّر تحميل SUSFS LKM</string>
   <string name="settings_shell_su_adb_only">تقييد جذر الصدفة على ADB</string>
   <string name="settings_shell_su_adb_only_summary">فحص إضافي عند منح الصدفة صلاحيات الجذر: لا يُسمح باستخدام هذه الصلاحيات إلا للعمليات التي ينشئها adbd أو عملية جذر في KernelSU (مثل وحدة ADB)، ما يمنع التطبيقات التي تحصل على صلاحيات الصدفة من تصعيد صلاحياتها إلى الجذر</string>
   <string name="repo_edit_title">تعديل المستودع</string>
@@ -365,11 +348,6 @@
   <string name="module_unknown">وحدة غير معروفة</string>
   <string name="template_example_title">مثال</string>
   <string name="template_example_description">هذا قالب مثال</string>
-  <string name="susfs_builtin_loaded">SUSFS مدمج في النواة</string>
-  <string name="susfs_unload_button">إلغاء التحميل</string>
-  <string name="susfs_unload_in_progress">جارٍ إلغاء تحميل SUSFS LKM</string>
-  <string name="susfs_unload_success">تم إلغاء تحميل SUSFS LKM</string>
-  <string name="susfs_unload_failed">تعذّر إلغاء تحميل SUSFS LKM</string>
   <string name="settings_kernel_features">Kernel features</string>
   <string name="settings_system_management">System management</string>
   <string name="settings_manager">Manager</string>
